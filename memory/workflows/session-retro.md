@@ -1,9 +1,9 @@
 ---
 name: session-retro
-description: End-of-session review — extract conventions, knowledge gaps, workflow friction, and memory corrections from the conversation
+description: End-of-session review — extract lessons, recover verified procedures, and correct persistent memory
 metadata:
   owner: shrug-labs
-  last_updated: 2026-04-01
+  last_updated: 2026-12-02
 ---
 
 # Session Retrospective
@@ -23,23 +23,7 @@ Not the same as save-session. Save-session captures *project state* for continui
 
 ## Steps
 
-1. **Tally pack invocations**
-
-   Scan the conversation for pack-delivered content that was invoked during this session:
-   - `/command-name` invocations (workflows)
-   - `@agent-name` dispatches (agents)
-   - Skill tool calls (skills)
-   - Rules referenced by the agent in its reasoning
-
-   Only tally resources delivered by packs. Built-in harness features (slash commands like `/help`, IDE integrations, native tool calls) are not pack resources.
-
-   For each invocation found, update the pack usage tally in your persistent memory store:
-   - If the resource already has a row, increment its Count and update Last Used.
-   - If it's new, add a row with Count = 1.
-
-   This is a running tally — one row per resource, not per session.
-
-2. **Scan the conversation** for each category:
+1. **Scan the conversation** for each category:
 
    **Conventions discovered** — Did the agent do something wrong that was corrected?
    - What was the misbehavior?
@@ -62,6 +46,14 @@ Not the same as save-session. Save-session captures *project state* for continui
    **Things that worked well** — What approaches were effective?
    - Are they already captured in pack content?
 
+2. **Recover verified procedures**
+
+   For each reusable result that took substantial troubleshooting, recover the smallest working procedure from the successful execution. Capture the required access and inputs, exact commands or actions, and the result that verified success. Include a failed route only when it helps choose or diagnose the working route. Replace secret values and task-specific identifiers with named inputs and sources for resolving them.
+
+   Find the existing skill or runbook that owns the procedure. If it already covers the verified route, link it. If coverage is missing, preserve the sanitized recipe in the authorized update or in a durable draft at an authorized location. Use `pack-content-craft` for pack edits. Apply the owner surface's update and publication permissions. Keep project state and a pointer to the procedure in memory. If no durable destination is authorized, report that handoff gap.
+
+   Check that a fresh reader can locate the procedure, identify the required inputs, and perform and verify the next step without reopening the transcript. Use read-only checks or existing evidence when rerunning a step would change state. State any prerequisite or verification gap that remains.
+
 3. **Classify findings into two buckets**
 
    **Memory captures** — items that belong in persistent memory:
@@ -83,7 +75,7 @@ Not the same as save-session. Save-session captures *project state* for continui
    - For memory: destination file
    - For pack-candidate: construct type, target pack, observed failure evidence
 
-   MUTATION GATE: Wait for user approval before writing anything. User may skip, modify, re-bucket, or reprioritize.
+   MUTATION GATE: Apply standing memory permissions when available. Obtain approval for writes outside the authorized scope. The user may skip, modify, re-bucket, or reprioritize.
 
 4. **Execute approved memory captures**
 
@@ -102,7 +94,7 @@ Not the same as save-session. Save-session captures *project state* for continui
    - Priority: [user-assigned or default: normal]
    ```
 
-   Do NOT write the pack content itself during a retro. Pack content requires dedicated attention with pack-content-craft discipline — not end-of-session leftovers.
+   Queue pack proposals here. When the user also authorizes a source update, apply the procedure-recovery step and use `pack-content-craft` before editing the owning pack.
 
 6. **Rate session quality**
 
@@ -143,10 +135,21 @@ Not the same as save-session. Save-session captures *project state* for continui
 
    MUTATION: Appending to session-wins.md. Show the row. Wait for approval.
 
-7. **Summary**
+7. **Tally pack invocations**
+
+   Scan the conversation for pack-delivered content invoked during this session:
+   - Workflow invocations
+   - Pack agent dispatches
+   - Applied skills
+   - Explicitly applied pack rules
+
+   Exclude native tools, injected catalog or rule text, and duplicate records. Update the running tally under the applicable memory permission. Increment the existing row and update Last Used, or add a row for a newly observed resource. State the transcript coverage when records are incomplete.
+
+8. **Summary**
 
    | Bucket | Count | Action |
    |--------|-------|--------|
+   | Verified procedures | | Linked, updated, or drafted at the owner surface |
    | Memory captures | | Written via remember |
    | Pack candidates | | TODOs recorded — execute via knowledge-audit or dedicated session |
    | Session quality | | Recorded if great+ |
@@ -156,7 +159,6 @@ Not the same as save-session. Save-session captures *project state* for continui
 
 ## Notes
 
-- This is a reflective workflow, not a documentation workflow. Focus on behavior change opportunities, not session notes.
+- Focus on repeatable decisions and working procedures. Keep session chronology in the project record.
 - If the session produced 0 findings, that's fine. Not every session has novel learnings.
 - Prioritize corrections (wrong memory is actively harmful) over new captures.
-- The key discipline: **memory writes are fast and cheap, pack writes require deliberate craft.** This workflow handles the fast captures and queues the deliberate work.

@@ -3,7 +3,7 @@ name: save-session
 description: Save the current conversation to memory with a summary, key insights, artifacts, and transcript location
 metadata:
   owner: shrug-labs
-  last_updated: 2026-10-01
+  last_updated: 2026-12-02
 ---
 
 # Save Session
@@ -31,9 +31,11 @@ Not the same as session-retro. A retro extracts *behavioral learnings* (what sho
    - **What happened:** 2-3 sentence summary of the session's arc
    - **Key decisions made:** anything the user committed to or chose between
    - **Key insights:** non-obvious realizations, reframings, or connections discovered
-   - **Artifacts produced:** files written, with full paths
+   - **Artifacts produced:** durable files or links, with full paths for local files
    - **Open threads:** things discussed but not resolved, questions deferred
    - **People/systems referenced:** names, pages, tickets that would help future context loading
+
+   If a reusable procedure took substantial troubleshooting and its working route is missing from durable guidance, apply the **Recover verified procedures** step from `session-retro`. Save a link to the resulting recipe or draft. Use temporary files and transcript locations as supporting evidence.
 
    If active instructions grant standing memory-capture permission, retain uncertainty in the summary and proceed; otherwise present it for review before writing.
 
@@ -60,7 +62,7 @@ Not the same as session-retro. A retro extracts *behavioral learnings* (what sho
 
    Include in the body:
    - Summary and key insights (from step 2)
-   - Artifact locations with full paths
+   - Durable artifact and procedure locations, with full paths for local files
    - Transcript reference: enough to locate the session later. The format depends on the harness — resume command, conversation/task ID, session name. Include the project context so the reference is actionable.
    - "How to apply" section explaining when future sessions should load this context
 
